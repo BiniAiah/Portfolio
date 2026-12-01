@@ -113,16 +113,6 @@ export default function Contact() {
                   </button>
                 </div>
 
-                <p className="mt-3 text-sm text-slate-500">
-                  Prefer your mail app?{' '}
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="font-semibold text-indigo-600 underline-offset-4 hover:underline"
-                  >
-                    Open mailto
-                  </a>
-                </p>
-
                 <p className="mt-5 inline-flex items-center gap-2 text-sm text-slate-500">
                   <span className="relative flex h-2 w-2" aria-hidden="true">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />

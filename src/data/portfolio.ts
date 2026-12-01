@@ -68,7 +68,7 @@ export const profile = {
   phone: '+63 963 875 8810',
   github: 'https://github.com/BiniAiah',
   githubUsername: 'BiniAiah',
-  photo: 'assets/images/profile.jpg',
+  photo: 'assets/images/github-Profile.png',
   photoPlaceholder: 'assets/images/profile-placeholder.svg',
   resume: 'assets/docs/resume.pdf',
   availability: 'Open to OJT and entry-level opportunities',
