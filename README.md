@@ -11,7 +11,7 @@ Sections: Home · About · Skills · Projects · Education · Achievements · Co
 ## Features
 
 - **Home** — name, profile photo, bio, availability, stats, and a typewriter role animation.
-- **Projects** — four curated projects with descriptions, highlights, tech stacks, and preview images, plus a live GitHub section that pulls public repositories from the GitHub API so new repos appear automatically. Every project card links to GitHub.
+- **Projects** — four curated projects in a 2x2 grid with descriptions, highlights, tech stacks, and preview images, plus a live GitHub section that pulls every public repository you own (including forks) from the GitHub API. Every project card links to GitHub.
 - **Contact** — accessible contact form (name, email, message) with validation and a success alert. The form is a front-end demo: no data is sent or stored.
 - **Responsive** — mobile-first layout using CSS Grid/Flexbox, tested from small phones to desktop.
 - **Dark mode** — toggle in the navbar, saved to `localStorage`, with system-preference fallback and no flash on load.

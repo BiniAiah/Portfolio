@@ -205,8 +205,8 @@ export const projects: Project[] = [
     id: 'printing-services',
     title: 'Printing Services',
     subtitle: 'Web-Based Printing Services Management System',
-    role: 'Team Member',
-    period: 'Academic Project',
+    role: 'Programmer',
+    period: 'Feb 2025',
     organization: 'Academic · Team project',
     description:
       'A comprehensive web-based printing services management system built to streamline online print ordering, custom file uploads, pickup scheduling, and print job workflow management for both customers and administrators.',

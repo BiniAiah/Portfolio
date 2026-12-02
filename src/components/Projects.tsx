@@ -24,10 +24,7 @@ function formatUpdated(value: string) {
 }
 
 export default function Projects() {
-  const featured = projects.find((project) => project.featured) ?? projects[0]
-  const rest = projects.filter((project) => project.id !== featured.id)
   const { repos, loading, error } = useGithubRepos()
-  const visibleRepos = repos.slice(0, 6)
 
   return (
     <section id="projects" className="relative py-20 sm:py-24">
@@ -42,84 +39,9 @@ export default function Projects() {
           />
         </Reveal>
 
-        <Reveal className="mt-12">
-          <a
-            href={projectUrl(featured)}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label={`Open ${featured.title} on GitHub`}
-            className="card card-hover group grid overflow-hidden rounded-3xl"
-          >
-            <div className="relative aspect-[2/1] overflow-hidden border-b-2 border-[var(--line)] bg-[var(--tint-blue)]">
-              <img
-                src={asset(featured.image)}
-                alt={featured.imageAlt}
-                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-
-            <div className="flex flex-col p-6 sm:p-8">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[var(--muted)]">
-                <span className="inline-flex items-center gap-1.5">
-                  <i className="fa-regular fa-calendar" aria-hidden="true" />
-                  {featured.period}
-                </span>
-                <span className="h-1 w-1 rounded-full bg-[var(--line)]" aria-hidden="true" />
-                <span>{featured.role}</span>
-              </div>
-
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-2xl font-extrabold text-[var(--ink)] transition-colors group-hover:text-[var(--primary)]">
-                  {featured.title}
-                </h3>
-                <span className="pill pill-accent">
-                  <i className="fa-solid fa-star" aria-hidden="true" />
-                  Featured
-                </span>
-              </div>
-              <p className="mt-1 text-sm font-bold text-[var(--primary)]">{featured.subtitle}</p>
-              <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-                {featured.description}
-              </p>
-
-              <ul className="mt-5 space-y-2.5">
-                {featured.highlights.map((highlight) => (
-                  <li key={highlight} className="flex gap-2.5 text-sm text-[var(--muted)]">
-                    <i
-                      className="fa-solid fa-circle-check mt-0.5 text-xs text-emerald-500"
-                      aria-hidden="true"
-                    />
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {featured.tech.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded-lg border-2 border-[var(--line)] bg-[var(--tint-blue)] px-2.5 py-1 text-xs font-bold text-[var(--ink)]"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 flex items-center justify-between gap-4 border-t-2 border-[var(--line)] pt-5">
-                <span className="text-xs font-medium text-[var(--muted)]">
-                  {featured.organization}
-                </span>
-                <ProjectSource />
-              </div>
-            </div>
-          </a>
-        </Reveal>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {rest.map((project, index) => (
-            <Reveal key={project.id} delay={index * 120}>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {projects.map((project, index) => (
+            <Reveal key={project.id} delay={index * 100}>
               <a
                 href={projectUrl(project)}
                 target="_blank"
@@ -147,16 +69,24 @@ export default function Projects() {
                     <span>{project.role}</span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-xl font-extrabold text-[var(--ink)] transition-colors group-hover:text-[var(--primary)]">
-                    {project.title}
-                  </h3>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-display text-xl font-extrabold text-[var(--ink)] transition-colors group-hover:text-[var(--primary)]">
+                      {project.title}
+                    </h3>
+                    {project.featured ? (
+                      <span className="pill pill-accent">
+                        <i className="fa-solid fa-star" aria-hidden="true" />
+                        Featured
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="mt-1 text-sm font-bold text-[var(--primary)]">{project.subtitle}</p>
                   <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
                     {project.description}
                   </p>
 
                   <ul className="mt-4 space-y-2">
-                    {project.highlights.slice(1).map((highlight) => (
+                    {project.highlights.map((highlight) => (
                       <li key={highlight} className="flex gap-2.5 text-sm text-[var(--muted)]">
                         <i
                           className="fa-solid fa-circle-check mt-0.5 text-xs text-emerald-500"
@@ -201,8 +131,8 @@ export default function Projects() {
                 Fresh repositories
               </h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--muted)]">
-                Pulled automatically from github.com/{profile.githubUsername}. New public
-                repositories appear here without editing the site.
+                Every public repository from github.com/{profile.githubUsername} — including
+                forks — pulled automatically from the GitHub API.
               </p>
             </div>
             <a
@@ -255,61 +185,78 @@ export default function Projects() {
             </div>
           ) : null}
 
-          {!loading && !error && visibleRepos.length === 0 ? (
+          {!loading && !error && repos.length === 0 ? (
             <div className="card mt-6 rounded-2xl p-5 text-sm text-[var(--muted)]">
               No public repositories found yet. New repos will appear here automatically.
             </div>
           ) : null}
 
-          {!loading && !error && visibleRepos.length > 0 ? (
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleRepos.map((repo) => (
-                <a
-                  key={repo.id}
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={`Open ${repo.name} on GitHub`}
-                  className="card card-hover group flex h-full flex-col rounded-2xl p-5"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl border-2 border-[var(--line)] bg-[var(--primary)] text-[var(--primary-contrast)]">
-                      <i className="fa-brands fa-github" aria-hidden="true" />
-                    </span>
-                    <i
-                      className="fa-solid fa-arrow-up-right-from-square text-xs text-[var(--muted)] transition-colors group-hover:text-[var(--primary)]"
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <h4 className="mt-4 break-words font-display text-lg font-extrabold text-[var(--ink)]">
-                    {repo.name}
-                  </h4>
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--muted)]">
-                    {repo.description || 'No description yet.'}
-                  </p>
-
-                  <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-4 text-xs font-semibold text-[var(--muted)]">
-                    {repo.language ? (
-                      <span className="inline-flex items-center gap-1.5">
-                        <span
-                          className="h-2 w-2 rounded-full bg-[var(--primary)]"
+          {!loading && !error && repos.length > 0 ? (
+            <div className="mt-6">
+              <p className="text-xs font-semibold text-[var(--muted)]">
+                Showing all {repos.length} public repositories — scroll to explore.
+              </p>
+              <div
+                className="mt-3 max-h-[30rem] overflow-y-auto overscroll-contain p-1 pr-2"
+                tabIndex={0}
+                aria-label="All public GitHub repositories"
+              >
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {repos.map((repo) => (
+                    <a
+                      key={repo.id}
+                      href={repo.html_url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      aria-label={`Open ${repo.name} on GitHub`}
+                      className="card card-hover group flex h-full flex-col rounded-2xl p-5"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="grid h-10 w-10 place-items-center rounded-xl border-2 border-[var(--line)] bg-[var(--primary)] text-[var(--primary-contrast)]">
+                          <i className="fa-brands fa-github" aria-hidden="true" />
+                        </span>
+                        <i
+                          className="fa-solid fa-arrow-up-right-from-square text-xs text-[var(--muted)] transition-colors group-hover:text-[var(--primary)]"
                           aria-hidden="true"
                         />
-                        {repo.language}
-                      </span>
-                    ) : null}
-                    <span className="inline-flex items-center gap-1.5">
-                      <i className="fa-solid fa-star text-amber-500" aria-hidden="true" />
-                      {repo.stargazers_count}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <i className="fa-regular fa-clock" aria-hidden="true" />
-                      {formatUpdated(repo.updated_at)}
-                    </span>
-                  </div>
-                </a>
-              ))}
+                      </div>
+
+                      <h4 className="mt-4 break-words font-display text-lg font-extrabold text-[var(--ink)]">
+                        {repo.name}
+                      </h4>
+                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--muted)]">
+                        {repo.description || 'No description yet.'}
+                      </p>
+
+                      <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-4 text-xs font-semibold text-[var(--muted)]">
+                        {repo.language ? (
+                          <span className="inline-flex items-center gap-1.5">
+                            <span
+                              className="h-2 w-2 rounded-full bg-[var(--primary)]"
+                              aria-hidden="true"
+                            />
+                            {repo.language}
+                          </span>
+                        ) : null}
+                        {repo.fork ? (
+                          <span className="inline-flex items-center gap-1.5">
+                            <i className="fa-solid fa-code-fork" aria-hidden="true" />
+                            Fork
+                          </span>
+                        ) : null}
+                        <span className="inline-flex items-center gap-1.5">
+                          <i className="fa-solid fa-star text-amber-500" aria-hidden="true" />
+                          {repo.stargazers_count}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <i className="fa-regular fa-clock" aria-hidden="true" />
+                          {formatUpdated(repo.updated_at)}
+                        </span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           ) : null}
         </Reveal>

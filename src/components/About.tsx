@@ -39,7 +39,7 @@ export default function About() {
               {strengths.map((strength) => (
                 <li
                   key={strength}
-                  className="card flex items-start gap-3 rounded-2xl p-4 text-sm font-semibold text-[var(--ink)]"
+                  className="card card-hover flex items-start gap-3 rounded-2xl p-4 text-sm font-semibold text-[var(--ink)]"
                 >
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-[var(--line)] bg-[var(--primary)] text-xs text-[var(--primary-contrast)]">
                     <i className="fa-solid fa-check" aria-hidden="true" />
@@ -51,7 +51,7 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={150}>
-            <div className="card rounded-3xl p-6 sm:p-8">
+            <div className="card card-hover rounded-3xl p-6 sm:p-8">
               <h3 className="font-display text-lg font-extrabold text-[var(--ink)]">Quick facts</h3>
               <ul className="mt-5 space-y-4">
                 {quickFacts.map((fact) => (

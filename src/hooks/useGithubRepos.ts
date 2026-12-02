@@ -19,7 +19,7 @@ interface GithubCache {
   repos: GithubRepo[]
 }
 
-const CACHE_KEY = 'portfolio-github-repos'
+const CACHE_KEY = 'portfolio-github-repos-v3'
 const CACHE_TTL = 1000 * 60 * 30
 
 function readCache(maxAge: number = CACHE_TTL): GithubRepo[] | null {
@@ -68,7 +68,7 @@ export function useGithubRepos() {
     const load = async () => {
       try {
         const response = await fetch(
-          `https://api.github.com/users/${profile.githubUsername}/repos?per_page=100&sort=updated`,
+          `https://api.github.com/users/${profile.githubUsername}/repos?per_page=100&sort=updated&type=owner`,
           {
             headers: { Accept: 'application/vnd.github+json' },
             signal: controller.signal,
@@ -80,17 +80,12 @@ export function useGithubRepos() {
         }
 
         const data = (await response.json()) as GithubRepo[]
-        const filtered = data
-          .filter(
-            (repo) =>
-              !repo.fork &&
-              !repo.archived &&
-              repo.name.toLowerCase() !== profile.githubUsername.toLowerCase(),
-          )
-          .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))
+        const sorted = [...data].sort(
+          (a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at),
+        )
 
-        setRepos(filtered)
-        writeCache(filtered)
+        setRepos(sorted)
+        writeCache(sorted)
       } catch (err) {
         if ((err as Error).name !== 'AbortError') {
           const stale = readCache(Number.POSITIVE_INFINITY)

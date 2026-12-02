@@ -1,4 +1,4 @@
-import { achievements, certifications } from '../data/portfolio'
+import { achievements, certifications, education } from '../data/portfolio'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
@@ -16,7 +16,7 @@ export default function Achievements() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <div className="space-y-6">
             {achievements.map((achievement) => (
               <Reveal key={achievement.title}>
@@ -51,7 +51,7 @@ export default function Achievements() {
           </div>
 
           <Reveal delay={150}>
-            <div className="card h-full rounded-3xl p-6 sm:p-7">
+            <div className="card flex h-full flex-col rounded-3xl p-6 sm:p-7">
               <h3 className="font-display text-lg font-extrabold text-[var(--ink)]">
                 Certifications
               </h3>
@@ -76,15 +76,20 @@ export default function Achievements() {
                 ))}
               </ul>
 
-              <div className="mt-6 rounded-2xl border-2 border-[var(--line)] bg-[var(--tint-yellow)] p-4">
-                <p className="flex items-start gap-2 text-sm text-[var(--ink)]">
-                  <i
-                    className="fa-solid fa-lightbulb mt-0.5 text-amber-500"
-                    aria-hidden="true"
-                  />
-                  I use AI-assisted development tools daily — every output is reviewed and tested
-                  before it ships.
-                </p>
+              <div className="mt-auto border-t-2 border-[var(--line)] pt-5">
+                <h4 className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+                  Focus areas
+                </h4>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {education.focus.map((area) => (
+                    <li
+                      key={area}
+                      className="rounded-lg border-2 border-[var(--line)] bg-[var(--tint-yellow)] px-2.5 py-1 text-xs font-bold text-[var(--ink)]"
+                    >
+                      {area}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </Reveal>
