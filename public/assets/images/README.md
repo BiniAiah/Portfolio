@@ -10,8 +10,9 @@ Drop your own pictures in this folder and update the paths in `src/data/portfoli
 | `project-bangkago.png` | BangkaGo project card | 16:10, 800x500 or larger |
 | `project-senior.png` | Senior Citizen Assistance project card | 16:10, 800x500 or larger |
 | `project-jkl.webp` | JKL Vince Furniture project card | 16:10, 800x500 or larger |
+| `printing-services.jpg` | Printing Services project card | 16:10, 800x500 or larger |
+| `logo.png` | Navbar logo and browser tab icon | 3:2, 512px or larger |
 | `profile-placeholder.svg` | Hero photo fallback | Square |
-| `favicon.svg` | Browser tab icon | 64x64 |
 | `og-image.svg` | Social share preview | 1200x630 |
 
 The hero image falls back to `profile-placeholder.svg` if the photo fails to load. To use new screenshots, replace these files (keeping the names) or update the matching paths in `src/data/portfolio.ts`.

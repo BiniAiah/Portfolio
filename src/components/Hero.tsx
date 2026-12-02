@@ -19,15 +19,23 @@ export default function Hero() {
       className="relative isolate overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-40"
     >
       <div
-        className="pointer-events-none absolute -left-16 top-28 -z-10 h-40 w-40 rotate-12 border-2 border-[var(--line)] bg-[var(--accent)]"
+        className="pointer-events-none absolute -left-16 top-28 -z-10 h-40 w-40 animate-spin-slow border-2 border-[var(--line)] bg-[var(--accent)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-20 top-44 -z-10 h-56 w-56 rounded-full border-2 border-[var(--line)] bg-[var(--tint-blue)]"
+        className="pointer-events-none absolute -right-20 top-44 -z-10 h-56 w-56 animate-spin-slow-reverse rounded-full border-2 border-[var(--line)] border-t-4 border-t-[var(--primary)] bg-[var(--tint-blue)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute bottom-10 left-1/4 -z-10 h-24 w-24 -rotate-6 border-2 border-[var(--line)] bg-[var(--tint-green)]"
+        className="pointer-events-none absolute bottom-10 left-1/4 -z-10 h-24 w-24 animate-spin-slow border-2 border-[var(--line)] bg-[var(--tint-green)]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute right-6 top-24 -z-10 h-14 w-14 animate-spin-slow-reverse bg-[var(--accent)] drop-shadow-[3px_3px_0_var(--shadow)] sm:right-12 sm:top-28 sm:h-20 sm:w-20"
+        style={{
+          clipPath:
+            'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)',
+        }}
         aria-hidden="true"
       />
 

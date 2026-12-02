@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { navItems, profile } from '../data/portfolio'
+import { navItems } from '../data/portfolio'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 import { useTheme } from '../hooks/useTheme'
+import { asset } from '../lib/asset'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -67,8 +68,14 @@ export default function Navbar() {
           className="group flex items-center gap-2.5"
           aria-label="John Floyd Macahibag — back to top"
         >
-          <span className="grid h-9 w-9 place-items-center rounded-xl border-2 border-[var(--line)] bg-[var(--primary)] text-sm font-bold text-[var(--primary-contrast)] shadow-[2px_2px_0_var(--shadow)] transition-transform duration-300 group-hover:-rotate-6">
-            {profile.initials}
+          <span className="h-9 w-14 overflow-hidden rounded-lg border-2 border-[var(--line)] shadow-[2px_2px_0_var(--shadow)] transition-transform duration-300 group-hover:-rotate-6">
+            <img
+              src={asset('assets/images/logo.png')}
+              alt=""
+              width={1536}
+              height={1024}
+              className="h-full w-full scale-125 object-cover object-center"
+            />
           </span>
           <span className="hidden font-display text-sm font-bold tracking-tight text-[var(--ink)] sm:block">
             John Floyd<span className="text-[var(--primary)]">.</span>

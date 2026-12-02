@@ -11,7 +11,7 @@ function projectUrl(project: Project) {
 
 function ProjectSource() {
   return (
-    <span className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--primary)]">
+    <span className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--primary)]">
       <i className="fa-brands fa-github" aria-hidden="true" />
       View on GitHub
       <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true" />
@@ -117,7 +117,7 @@ export default function Projects() {
           </a>
         </Reveal>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {rest.map((project, index) => (
             <Reveal key={project.id} delay={index * 120}>
               <a

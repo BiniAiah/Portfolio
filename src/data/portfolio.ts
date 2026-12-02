@@ -201,6 +201,26 @@ export const projects: Project[] = [
     featured: false,
     github: null,
   },
+  {
+    id: 'printing-services',
+    title: 'Printing Services',
+    subtitle: 'Web-Based Printing Services Management System',
+    role: 'Team Member',
+    period: 'Academic Project',
+    organization: 'Academic · Team project',
+    description:
+      'A comprehensive web-based printing services management system built to streamline online print ordering, custom file uploads, pickup scheduling, and print job workflow management for both customers and administrators.',
+    highlights: [
+      'Built a web-based management system for online print ordering, custom file uploads, and pickup scheduling.',
+      'Implemented a print job workflow that lets customers track orders while administrators manage production from intake to completion.',
+      'Developed the interface and database-backed features using PHP, Tailwind CSS, MySQL, JavaScript, and HTML.',
+    ],
+    tech: ['PHP', 'Tailwind CSS', 'MySQL', 'JavaScript', 'HTML'],
+    image: 'assets/images/printing-services.jpg',
+    imageAlt: 'Printing Services website preview',
+    featured: false,
+    github: null,
+  },
 ]
 
 export const education = {
