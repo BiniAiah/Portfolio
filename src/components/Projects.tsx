@@ -37,7 +37,7 @@ export default function Projects() {
             eyebrow="Project experience"
             icon="fa-solid fa-diagram-project"
             title="Systems I've"
-            accent="designed & shipped."
+            accent="designed."
             description="Academic and client projects spanning logistics, biometric verification, and business operations."
           />
         </Reveal>
