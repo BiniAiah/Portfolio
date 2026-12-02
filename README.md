@@ -11,7 +11,7 @@ Sections: Home · About · Skills · Projects · Education · Achievements · Co
 ## Features
 
 - **Home** — name, profile photo, bio, availability, stats, and a typewriter role animation.
-- **Projects** — three real projects with descriptions, highlights, tech stacks, and preview images.
+- **Projects** — three curated projects with descriptions, highlights, tech stacks, and preview images, plus a live GitHub section that pulls public repositories from the GitHub API so new repos appear automatically. Every project card links to GitHub.
 - **Contact** — accessible contact form (name, email, message) with validation and a success alert. The form is a front-end demo: no data is sent or stored.
 - **Responsive** — mobile-first layout using CSS Grid/Flexbox, tested from small phones to desktop.
 - **Dark mode** — toggle in the navbar, saved to `localStorage`, with system-preference fallback and no flash on load.
@@ -73,8 +73,8 @@ public/assets/images/
 | --- | --- |
 | `github-Profile.png` | Hero photo |
 | `profile-placeholder.svg` | Fallback if the photo is missing |
-| `project-bangkago.webp` | BangkaGo project preview |
-| `project-senior.webp` | Senior Citizen Assistance preview |
+| `project-bangkago.png` | BangkaGo project preview |
+| `project-senior.png` | Senior Citizen Assistance preview |
 | `project-jkl.webp` | JKL Vince Furniture preview |
 | `favicon.svg` | Browser tab icon |
 | `og-image.svg` | Social sharing preview |
@@ -98,6 +98,12 @@ The theme is stored under the `portfolio-theme` key in `localStorage`. The inlin
 ### Contact form
 
 The form validates name, email, and message entirely in the browser and shows an accessible success alert on submit. No backend, email service, or data storage is connected.
+
+### GitHub repositories
+
+The **Fresh repositories** grid fetches public repos from the GitHub API using `profile.githubUsername`. It filters out forks, archived repos, and the profile repo, then caches the result in `sessionStorage` for 30 minutes. If the API is rate-limited, the curated project cards still render normally. New public repositories appear automatically on the next visit.
+
+Curated project cards link to `project.github` when set, otherwise they fall back to the GitHub profile.
 
 ---
 
