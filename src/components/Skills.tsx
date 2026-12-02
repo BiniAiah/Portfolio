@@ -4,16 +4,10 @@ import SectionHeading from './SectionHeading'
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative overflow-hidden py-20 sm:py-24">
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-white via-slate-50 to-white"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -right-24 top-1/3 -z-10 h-64 w-64 rounded-full bg-indigo-200/40 blur-3xl"
-        aria-hidden="true"
-      />
-
+    <section
+      id="skills"
+      className="section-blue relative overflow-hidden border-y-2 border-[var(--line)] py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -29,20 +23,16 @@ export default function Skills() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
           {skillCategories.map((category, index) => (
             <Reveal key={category.title} delay={index * 100}>
-              <article className="group relative h-full overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-500/10 sm:p-7">
-                <div
-                  className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-linear-to-br from-indigo-100 to-cyan-100 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-                  aria-hidden="true"
-                />
+              <article className="card card-hover h-full rounded-3xl p-6 sm:p-7">
                 <div className="flex items-start gap-4">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-indigo-600 via-violet-600 to-cyan-500 text-lg text-white shadow-lg shadow-indigo-500/25">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border-2 border-[var(--line)] bg-[var(--primary)] text-lg text-[var(--primary-contrast)] shadow-[2px_2px_0_var(--shadow)]">
                     <i className={category.icon} aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="font-display text-lg font-bold text-slate-900">
+                    <h3 className="font-display text-lg font-extrabold text-[var(--ink)]">
                       {category.title}
                     </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-500">
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">
                       {category.description}
                     </p>
                   </div>
@@ -52,9 +42,9 @@ export default function Skills() {
                   {category.items.map((skill) => (
                     <li
                       key={skill.name}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors group-hover:border-indigo-100 group-hover:bg-white"
+                      className="inline-flex items-center gap-2 rounded-xl border-2 border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--ink)]"
                     >
-                      <i className={`${skill.icon} text-sm text-indigo-500`} aria-hidden="true" />
+                      <i className={`${skill.icon} text-sm text-[var(--primary)]`} aria-hidden="true" />
                       {skill.name}
                     </li>
                   ))}

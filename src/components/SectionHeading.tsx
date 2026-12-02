@@ -17,16 +17,16 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
-      <span className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">
+      <span className="pill pill-accent">
         <i className={icon} aria-hidden="true" />
         {eyebrow}
       </span>
-      <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+      <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
         {title}
-        {accent ? <span className="text-gradient"> {accent}</span> : null}
+        {accent ? <span className="text-[var(--primary)]"> {accent}</span> : null}
       </h2>
       {description ? (
-        <p className="mt-4 text-base leading-relaxed text-slate-600">{description}</p>
+        <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">{description}</p>
       ) : null}
     </div>
   )

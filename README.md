@@ -1,8 +1,35 @@
-# John Floyd Macahibag — Portfolio
+# John Floyd Macahibag — Personal Portfolio
 
-A fast, responsive, single-page portfolio built with **React + Vite + TypeScript + Tailwind CSS**, using **Font Awesome** icons. No backend or database is required — the site is fully static.
+A fast, responsive, single-page personal portfolio built with **React + Vite + TypeScript + Tailwind CSS**, using **Font Awesome** icons. The design uses a bold, solid-color neo-brutalist system — no gradients — with a light/dark theme.
 
-Live sections: Hero · About · Skills · Projects · Education · Achievements · Contact.
+**Live site:** https://biniaiah.github.io/Portfolio/
+
+Sections: Home · About · Skills · Projects · Education · Achievements · Contact.
+
+---
+
+## Features
+
+- **Home** — name, profile photo, bio, availability, stats, and a typewriter role animation.
+- **Projects** — three real projects with descriptions, highlights, tech stacks, and preview images.
+- **Contact** — accessible contact form (name, email, message) with validation and a success alert. The form is a front-end demo: no data is sent or stored.
+- **Responsive** — mobile-first layout using CSS Grid/Flexbox, tested from small phones to desktop.
+- **Dark mode** — toggle in the navbar, saved to `localStorage`, with system-preference fallback and no flash on load.
+- **Motion** — scroll reveal animations, hover effects, and a typing caret; all respect `prefers-reduced-motion`.
+- **Accessible** — semantic landmarks, skip link, visible focus states, ARIA labels, and progressbar roles.
+
+---
+
+## Tech stack
+
+| Layer | Tools |
+| --- | --- |
+| UI | React 19, TypeScript |
+| Build | Vite 6 |
+| Styling | Tailwind CSS 4, custom CSS variables |
+| Icons | Font Awesome 6 |
+| Fonts | Inter, Sora (Google Fonts) |
+| Deployment | GitHub Pages (GitHub Actions), Vercel-ready |
 
 ---
 
@@ -36,7 +63,7 @@ src/data/portfolio.ts
 
 Edit your name, summary, skills, projects, education, achievements, languages, and links there.
 
-### Images (drop your pictures here)
+### Images
 
 ```
 public/assets/images/
@@ -44,7 +71,7 @@ public/assets/images/
 
 | File | Purpose |
 | --- | --- |
-| `profile.jpg` | Hero photo (currently pulled from your GitHub avatar) |
+| `github-Profile.png` | Hero photo |
 | `profile-placeholder.svg` | Fallback if the photo is missing |
 | `project-bangkago.webp` | BangkaGo project preview |
 | `project-senior.webp` | Senior Citizen Assistance preview |
@@ -52,7 +79,7 @@ public/assets/images/
 | `favicon.svg` | Browser tab icon |
 | `og-image.svg` | Social sharing preview |
 
-To use your own screenshots, either replace these files (keeping the names) or add new files and update the paths in `src/data/portfolio.ts`. The hero image automatically falls back to the placeholder if it fails to load.
+To use your own screenshots, replace these files (keeping the names) or add new files and update the paths in `src/data/portfolio.ts`. The hero image automatically falls back to the placeholder if it fails to load.
 
 ### Resume
 
@@ -64,61 +91,61 @@ public/assets/docs/resume.pdf
 
 with your real resume PDF. The **Download Resume** button already points to it.
 
-### GitHub links
+### Theme
 
-The GitHub username is set in `src/data/portfolio.ts`:
+The theme is stored under the `portfolio-theme` key in `localStorage`. The inline script in `index.html` applies the saved or system theme before React loads to prevent a flash of the wrong theme.
 
-```ts
-github: 'https://github.com/BiniAiah',
-githubUsername: 'BiniAiah',
-```
+### Contact form
+
+The form validates name, email, and message entirely in the browser and shows an accessible success alert on submit. No backend, email service, or data storage is connected.
 
 ---
 
 ## Deployment
 
-### Vercel (recommended)
+### GitHub Pages (current live site)
+
+The site is deployed at **https://biniaiah.github.io/Portfolio/**.
+
+A workflow is included at `.github/workflows/deploy.yml`. It builds with the correct base path automatically.
+
+1. Push to `main`.
+2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. The workflow publishes the site at `https://<username>.github.io/<repo>/`.
+
+### Vercel
+
+`vercel.json` is already configured.
 
 1. Push this folder to a GitHub repository.
 2. Go to [vercel.com](https://vercel.com) → **Add New Project** → import the repository.
 3. Vercel auto-detects Vite. Keep the defaults (`npm run build`, output `dist`).
 4. Deploy. Every push to `main` redeploys automatically.
 
-`vercel.json` is already configured.
-
-### GitHub Pages
-
-A workflow is included at `.github/workflows/deploy.yml`. It builds with the correct base path automatically.
-
-1. Push the project to GitHub.
-2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Push to `main` (or run the workflow manually). The site publishes at:
-   - `https://<username>.github.io/<repo>/`, or
-   - `https://<username>.github.io/` if the repo is named `<username>.github.io`.
-
 ---
 
 ## Project structure
 
 ```
-├─ public/assets/images/        # your pictures + placeholders
+├─ public/assets/images/        # pictures + placeholders
 ├─ public/assets/docs/          # resume.pdf
 ├─ src/
 │  ├─ components/               # Navbar, Hero, About, Skills, Projects, ...
 │  ├─ data/portfolio.ts         # all content in one typed file
-│  ├─ hooks/                    # scroll spy, reveal, typewriter, reduced motion
+│  ├─ hooks/                    # scroll spy, reveal, typewriter, reduced motion, theme
 │  ├─ lib/asset.ts              # base-aware asset URL helper
 │  ├─ App.tsx
 │  ├─ main.tsx
-│  └─ index.css                 # Tailwind + theme + animations
+│  └─ index.css                 # Tailwind + solid design tokens + animations
 ├─ .github/workflows/deploy.yml # GitHub Pages deploy
 ├─ vercel.json                  # Vercel config
-└─ index.html                   # SEO + Open Graph meta, fonts
+└─ index.html                   # SEO + Open Graph meta, fonts, theme init
 ```
 
 ## Accessibility & performance notes
 
 - Semantic landmarks, skip link, visible focus states, ARIA labels, and progressbar roles.
 - Scroll animations respect `prefers-reduced-motion`.
-- Images use `loading="lazy"` (except the hero) and fixed aspect ratios to avoid layout shift.
+- Project and hero images load eagerly with fixed aspect ratios, so previews are always visible without layout shift.
 - Content is data-driven and typed for safe edits.
+- Solid color tokens switch automatically between light and dark themes.

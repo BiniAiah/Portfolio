@@ -3,23 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#4f46e5" />
+    <meta name="theme-color" content="#2563eb" />
     <meta name="author" content="John Floyd Macahibag" />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (error) {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
 
     <title>John Floyd Macahibag | IT Undergraduate & Full-Stack Developer</title>
     <meta
       name="description"
       content="Portfolio of John Floyd Macahibag, an Information Technology undergraduate at Cebu Technological University specializing in full-stack web development, PostgreSQL databases, and machine learning pipelines."
     />
-    <link rel="canonical" href="https://github.com/BiniAiah" />
+    <link rel="canonical" href="https://biniaiah.github.io/Portfolio/" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://biniaiah.github.io/Portfolio/" />
     <meta property="og:title" content="John Floyd Macahibag | IT Undergraduate & Full-Stack Developer" />
     <meta
       property="og:description"
       content="IT undergraduate building database-driven web applications, biometric systems, and ML-powered logistics platforms."
     />
-    <meta property="og:image" content="assets/images/og-image.svg" />
+    <meta property="og:image" content="https://biniaiah.github.io/Portfolio/assets/images/og-image.svg" />
     <meta property="og:site_name" content="John Floyd Macahibag Portfolio" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -28,7 +44,7 @@
       name="twitter:description"
       content="IT undergraduate building database-driven web applications, biometric systems, and ML-powered logistics platforms."
     />
-    <meta name="twitter:image" content="assets/images/og-image.svg" />
+    <meta name="twitter:image" content="https://biniaiah.github.io/Portfolio/assets/images/og-image.svg" />
 
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
