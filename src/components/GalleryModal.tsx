@@ -134,16 +134,20 @@ export default function GalleryModal({
                 onClick={() => onIndexChange(imageIndex)}
                 aria-label={`View photo ${imageIndex + 1}`}
                 aria-current={imageIndex === index ? 'true' : undefined}
-                className={`h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 transition-opacity ${
+                className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-[var(--tint-blue)] transition-opacity ${
                   imageIndex === index
                     ? 'border-[var(--primary)] opacity-100'
                     : 'border-[var(--line)] opacity-60 hover:opacity-100'
                 }`}
               >
+                <i
+                  className="fa-solid fa-image absolute inset-0 grid place-items-center text-[var(--muted)] opacity-40"
+                  aria-hidden="true"
+                />
                 <img
                   src={asset(image)}
                   alt=""
-                  className="h-full w-full object-cover"
+                  className="relative h-full w-full object-cover"
                   decoding="async"
                 />
               </button>
