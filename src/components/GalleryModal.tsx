@@ -18,6 +18,7 @@ export default function GalleryModal({
   onClose,
 }: GalleryModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
+  const preloadersRef = useRef<HTMLImageElement[]>([])
   const total = images.length
   const current = images[index]
 
@@ -47,6 +48,14 @@ export default function GalleryModal({
       document.body.style.overflow = previous
     }
   }, [])
+
+  useEffect(() => {
+    preloadersRef.current = images.map((image) => {
+      const preload = new Image()
+      preload.src = asset(image)
+      return preload
+    })
+  }, [images])
 
   if (!current) return null
 
@@ -85,6 +94,7 @@ export default function GalleryModal({
 
         <div className="relative flex min-h-0 items-center justify-center bg-[#0b1220]">
           <img
+            key={current}
             src={asset(current)}
             alt={`${title} photo ${index + 1} of ${total}`}
             className="max-h-[52vh] w-full object-contain sm:max-h-[60vh]"
@@ -134,7 +144,7 @@ export default function GalleryModal({
                   src={asset(image)}
                   alt=""
                   className="h-full w-full object-cover"
-                  loading="lazy"
+                  decoding="async"
                 />
               </button>
             ))}

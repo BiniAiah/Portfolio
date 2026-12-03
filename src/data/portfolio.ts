@@ -230,7 +230,9 @@ export const education = {
   school: 'Cebu Technological University – Main Campus',
   period: 'Aug 2023 – Present',
   expected: 'Expected graduation: July 2027',
-  location: 'Cebu, Philippines',
+  location: 'M.J. Cuenco Ave, Cebu City',
+  mapQuery:
+    'Cebu Technological University - Main Campus, M.J. Cuenco Ave Cor R. Palma St, Cebu City',
   focus: ['Web Development', 'Database Management', 'System Integration', 'Machine Learning'],
 }
 

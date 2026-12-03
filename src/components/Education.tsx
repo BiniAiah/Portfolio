@@ -43,7 +43,7 @@ export default function Education() {
                 </h3>
                 <p className="mt-1 text-sm font-bold text-[var(--primary)]">{education.school}</p>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(education.location)}`}
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(education.mapQuery)}`}
                   target="_blank"
                   rel="noreferrer noopener"
                   className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--muted)] transition-colors hover:text-[var(--primary)]"
