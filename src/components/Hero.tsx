@@ -153,15 +153,6 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="card absolute right-1 top-4 flex animate-float-slow items-center gap-2 rounded-2xl p-2.5 sm:right-auto sm:-left-4 sm:bottom-32 sm:top-auto sm:gap-3 sm:p-3">
-            <span className="grid h-8 w-8 place-items-center rounded-xl border-2 border-[var(--line)] bg-[var(--primary)] text-[var(--primary-contrast)] sm:h-10 sm:w-10">
-              <i className="fa-solid fa-code" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-[10px] font-medium text-[var(--muted)] sm:text-xs">Shipped</p>
-              <p className="text-xs font-bold text-[var(--ink)] sm:text-sm">3+ Projects</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
