@@ -45,6 +45,7 @@ export interface Achievement {
   description: string
   icon: string
   highlight: boolean
+  gallery?: string[]
 }
 
 export interface Language {
@@ -159,7 +160,7 @@ export const projects: Project[] = [
     image: 'assets/images/project-bangkago.png',
     imageAlt: 'BangkaGo inter-island logistics platform preview',
     featured: true,
-    github: null,
+    github: 'https://github.com/BiniAiah/base-bangkago',
   },
   {
     id: 'senior-citizen',
@@ -179,7 +180,8 @@ export const projects: Project[] = [
     image: 'assets/images/project-senior.png',
     imageAlt: 'Senior Citizen Assistance System preview',
     featured: false,
-    github: null,
+    github:
+      'https://github.com/BiniAiah/Biometric-Fingerprint--Senior-Citizen-Financial-Assistance-System',
   },
   {
     id: 'jkl-vince',
@@ -219,7 +221,7 @@ export const projects: Project[] = [
     image: 'assets/images/printing-services.jpg',
     imageAlt: 'Printing Services website preview',
     featured: false,
-    github: null,
+    github: 'https://github.com/BiniAiah/Printing_Services',
   },
 ]
 
@@ -250,6 +252,14 @@ export const achievements: Achievement[] = [
       'Placed Top 4 overall out of the Top 25 finalists at the Philippine Start-up Challenge XI held at Bai Hotel, representing Cebu Technological University.',
     icon: 'fa-solid fa-trophy',
     highlight: true,
+    gallery: [
+      'assets/images/Top4(PSC).jpg',
+      'assets/images/PSC1.jpg',
+      'assets/images/PSC2.jpg',
+      'assets/images/PSC3.jpg',
+      'assets/images/PSC4.jpg',
+      'assets/images/PSC-Certificate.jpg',
+    ],
   },
 ]
 

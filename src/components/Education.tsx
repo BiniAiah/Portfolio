@@ -42,10 +42,16 @@ export default function Education() {
                   {education.degree}
                 </h3>
                 <p className="mt-1 text-sm font-bold text-[var(--primary)]">{education.school}</p>
-                <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--muted)]">
-                  <i className="fa-solid fa-location-dot" aria-hidden="true" />
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(education.location)}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--muted)] transition-colors hover:text-[var(--primary)]"
+                >
+                  <i className="fa-solid fa-location-dot text-[var(--primary)]" aria-hidden="true" />
                   {education.location}
-                </p>
+                  <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true" />
+                </a>
 
                 <div className="mt-5">
                   <h4 className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">

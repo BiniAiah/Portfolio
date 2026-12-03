@@ -11,7 +11,7 @@ Sections: Home · About · Skills · Projects · Education · Achievements · Co
 ## Features
 
 - **Home** — name, profile photo, bio, availability, stats, and a typewriter role animation.
-- **Projects** — four curated projects in a 2x2 grid with descriptions, highlights, tech stacks, and preview images, plus a live GitHub section that pulls every public repository you own (including forks) from the GitHub API. Every project card links to GitHub.
+- **Projects** — four curated projects in a 2x2 grid with descriptions, highlights, tech stacks, and preview images, plus a live GitHub section that pulls every public repository you own (including forks) from the GitHub API. Each project's **View on GitHub** link opens its repository.
 - **Contact** — accessible contact form (name, email, message) with validation and a success alert. The form is a front-end demo: no data is sent or stored.
 - **Responsive** — mobile-first layout using CSS Grid/Flexbox, tested from small phones to desktop.
 - **Dark mode** — toggle in the navbar, saved to `localStorage`, with system-preference fallback and no flash on load.
@@ -78,9 +78,14 @@ public/assets/images/
 | `project-jkl.webp` | JKL Vince Furniture preview |
 | `printing-services.jpg` | Printing Services preview |
 | `logo.png` | Site logo and favicon |
+| `Top4(PSC).jpg` | Achievements highlight card background |
+| `PSC1.jpg`, `PSC2.jpg`, `PSC3.jpg`, `PSC4.jpg` | PSC event photos in the achievements gallery |
+| `PSC-Certificate.jpg` | PSC certificate in the achievements gallery |
 | `og-image.svg` | Social sharing preview |
 
 To use your own screenshots, replace these files (keeping the names) or add new files and update the paths in `src/data/portfolio.ts`. The hero image automatically falls back to the placeholder if it fails to load.
+
+The achievements highlight card uses the first `gallery` image as its background. Clicking the card (or **View photos**) opens a modal carousel with the full gallery; edit the `gallery` array on the achievement in `src/data/portfolio.ts` to swap photos.
 
 ### Resume
 
@@ -102,9 +107,9 @@ The form validates name, email, and message entirely in the browser and shows an
 
 ### GitHub repositories
 
-The **Fresh repositories** grid fetches public repos from the GitHub API using `profile.githubUsername`. It filters out forks, archived repos, and the profile repo, then caches the result in `sessionStorage` for 30 minutes. If the API is rate-limited, the curated project cards still render normally. New public repositories appear automatically on the next visit.
+The **Fresh repositories** grid fetches every public repo you own (including forks) from the GitHub API using `profile.githubUsername`, sorted by most recently updated. Results are cached in `sessionStorage` for 30 minutes. If the API is rate-limited, the curated project cards still render normally. New public repositories appear automatically on the next visit.
 
-Curated project cards link to `project.github` when set, otherwise they fall back to the GitHub profile.
+Each curated project's **View on GitHub** link points to `project.github` when set, otherwise it falls back to the GitHub profile. Only the link is clickable; the rest of the card is not.
 
 ---
 

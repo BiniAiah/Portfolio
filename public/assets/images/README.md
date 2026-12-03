@@ -12,6 +12,9 @@ Drop your own pictures in this folder and update the paths in `src/data/portfoli
 | `project-jkl.webp` | JKL Vince Furniture project card | 16:10, 800x500 or larger |
 | `printing-services.jpg` | Printing Services project card | 16:10, 800x500 or larger |
 | `logo.png` | Navbar logo and browser tab icon | 3:2, 512px or larger |
+| `Top4(PSC).jpg` | Achievements highlight card background | Square, 1200px or larger |
+| `PSC1.jpg` … `PSC4.jpg` | PSC event photos in the achievements gallery | Any |
+| `PSC-Certificate.jpg` | PSC certificate in the achievements gallery | Any |
 | `profile-placeholder.svg` | Hero photo fallback | Square |
 | `og-image.svg` | Social share preview | 1200x630 |
 

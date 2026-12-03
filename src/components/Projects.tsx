@@ -9,13 +9,19 @@ function projectUrl(project: Project) {
   return project.github ?? profile.github
 }
 
-function ProjectSource() {
+function ProjectSource({ href, title }: { href: string; title: string }) {
   return (
-    <span className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--primary)]">
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer noopener"
+      aria-label={`Open ${title} on GitHub`}
+      className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-bold text-[var(--ink)] transition-colors hover:text-[var(--primary)]"
+    >
       <i className="fa-brands fa-github" aria-hidden="true" />
       View on GitHub
       <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true" />
-    </span>
+    </a>
   )
 }
 
@@ -42,13 +48,7 @@ export default function Projects() {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
             <Reveal key={project.id} delay={index * 100}>
-              <a
-                href={projectUrl(project)}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label={`Open ${project.title} on GitHub`}
-                className="card card-hover group flex h-full flex-col overflow-hidden rounded-3xl"
-              >
+              <div className="card card-hover group flex h-full flex-col overflow-hidden rounded-3xl">
                 <div className="relative overflow-hidden border-b-2 border-[var(--line)] bg-[var(--tint-blue)]">
                   <img
                     src={asset(project.image)}
@@ -112,10 +112,10 @@ export default function Projects() {
                     <span className="text-xs font-medium text-[var(--muted)]">
                       {project.organization}
                     </span>
-                    <ProjectSource />
+                    <ProjectSource href={projectUrl(project)} title={project.title} />
                   </div>
                 </div>
-              </a>
+              </div>
             </Reveal>
           ))}
         </div>
